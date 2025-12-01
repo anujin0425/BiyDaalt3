@@ -1,0 +1,60 @@
+-- Create database
+CREATE DATABASE IF NOT EXISTS online_shop CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE online_shop;
+
+-- Users table
+CREATE TABLE IF NOT EXISTS users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) UNIQUE NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Products table
+CREATE TABLE IF NOT EXISTS products (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    description TEXT,
+    price DECIMAL(10, 2) NOT NULL,
+    image VARCHAR(255),
+    category VARCHAR(50) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Cart table
+CREATE TABLE IF NOT EXISTS cart (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    product_id INT NOT NULL,
+    quantity INT DEFAULT 1,
+    added_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE
+);
+
+-- Insert sample products
+INSERT INTO products (name, description, price, image, category) VALUES
+-- Хувцас
+('Эмэгтэй хүн бүрийн сонголт', 'Загварлаг, дэгжин, эрхэмсэг хардуулах хослол', 250000, 'download (15).jpg', 'huwtsas'),
+('Хаана ч өмсөхөд тохиромжтой', 'Энгийн мөртлөө дэгжин загвар', 100000, 'download (16).jpg', 'huwtsas'),
+('Дэгжин загвар', 'Дэгжин, эрхэмсэг, үдэшлэгт өмсөхөд тохиромжтой', 150000, 'download (17).jpg', 'huwtsas'),
+('Бос эзэгтэйчүүдийн номер1', 'Загварлаг бөгөөд эрхэмсэг хардуулах хослол', 380000, 'download (18).jpg', 'huwtsas'),
+('Охид бүсгүйчүүдийн шүүгсэнд', 'Дөрвөн улирал өмсөхөд тохиромжтой. Цөөхөн үлдсэн', 90000, 'download (19).jpg', 'huwtsas'),
+('Загварлаг хардуулах', 'Хавар, намар өмсөхөд тохиромжтой', 80000, 'download (20).jpg', 'huwtsas'),
+
+-- Make-up
+('Олон өнгийн сонголттой', 'Албан ёсны эрхтэйгээр борлуулж байна', 85000, 'download (21).jpg', 'makeup'),
+('Өнгө тус бүр гэлалзсан', 'Сонголт арвин тул та сараараа', 90000, 'download (22).jpg', 'makeup'),
+('Үс нь ундаггүйгээрөө давуу', 'Үс нь ундаггүйгээрөө давуу талтай', 50000, 'download (23).jpg', 'makeup'),
+('Хоёр талаараа будаг', 'Эмэгтэй хүн бүрийн сонголт', 45000, 'download (24).jpg', 'makeup'),
+('Усны хамгаалалттай', 'Усны хамгаалалттай, бөөгнөрч заваарахгүй! Цөөхөн ирсэн', 50000, 'download (25).jpg', 'makeup'),
+('Олон өнгийн сонголттой', 'Толбо болсон тохиолдол арьчихад хангалттай', 65000, 'download (26).jpg', 'makeup'),
+
+-- Цүнх
+('Эмэгтэй хүн бүрийн номер1', 'Албан ёсны эрхтэйгээр борлуулж байна. Ердөө ганц үлдсэн тул та сараараа!', 6000000, 'download (28).jpg', 'bag'),
+('Өнгийн сонголт арвин', 'Албан ёсны эрхтэйгээр борлуулж байна', 4000000, 'download (29).jpg', 'bag'),
+('Цэвэр арьсан цүнх', 'Албан ёсны эрхтэйгээр борлуулж байна', 2500000, 'download (30).jpg', 'bag'),
+('Эмэгтэй хүн бүрийн сонголт', 'Барьж эвахад авсаархан. Өнгийн сонголт арвин тул та сараараа! Албан ёсны эрхтэйгээр борлуулж байна', 450000, 'download (31).jpg', 'bag'),
+('Үүрч эвахад тохиромжтой', 'Үүрч эвахад тохиромжтой. Хар, саарал үлдсэн! Албан ёсны эрхтэйгээр борлуулж байна', 100000, 'download (32).jpg', 'bag'),
+('Загварлаг цүнхнүүд', 'Загварлаг, дэгжин, өвөрмөц цүнхнүүдээс давуу талтай. Албан ёсны эрхтэйгээр борлуулж байна', 250000, 'download (33).jpg', 'bag');
